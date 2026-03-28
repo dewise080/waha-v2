@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DIR="$(cd "$(dirname "$0")" && pwd)"
+ENTRYPOINT="$DIR/waha_cli.py"
+
+if [[ ! -f "$ENTRYPOINT" ]]; then
+  echo "waha-v2: missing WAHA CLI shim at $ENTRYPOINT" >&2
+  exit 1
+fi
+
+exec python3 "$ENTRYPOINT" "$@"

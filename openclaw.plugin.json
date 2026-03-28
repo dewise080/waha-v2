@@ -1,0 +1,10 @@
+{
+  "id": "waha-v2",
+  "channels": ["waha-v2"],
+  "skills": ["skills/waha-v2"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {}
+  }
+}

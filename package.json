@@ -1,0 +1,59 @@
+{
+  "name": "@lofa199419/waha-v2",
+  "version": "2026.3.7",
+  "private": false,
+  "description": "OpenClaw WAHA v2 channel plugin — independent WhatsApp HTTP API integration",
+  "type": "module",
+  "files": [
+    "index.ts",
+    "src",
+    "openclaw.plugin.json",
+    "skills",
+    "bin/waha-cli",
+    "bin/wa",
+    "bin/wa-adv",
+    "bin/waha-advanced-entrypoint",
+    "bin/waha_cli.py",
+    "scripts/install-openclaw-extension.mjs",
+    "README.md"
+  ],
+  "scripts": {
+    "pack:check": "npm pack --dry-run",
+    "install:openclaw": "node scripts/install-openclaw-extension.mjs"
+  },
+  "dependencies": {
+    "axios": "1.6.0",
+    "waha-node": "1.0.0",
+    "zod": "^4.3.6"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.0.0"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "channel": {
+      "id": "waha-v2",
+      "label": "WAHA",
+      "selectionLabel": "WAHA v2 (plugin)",
+      "detailLabel": "WAHA v2",
+      "docsPath": "/channels/whatsapp",
+      "docsLabel": "whatsapp",
+      "blurb": "Independent WAHA WhatsApp HTTP API plugin — no Baileys dependency.",
+      "order": 13,
+      "systemImage": "qrcode"
+    },
+    "install": {
+      "npmSpec": "@lofa199419/waha-v2",
+      "localPath": "extensions/waha-v2",
+      "script": "node scripts/install-openclaw-extension.mjs",
+      "defaultChoice": "npm"
+    }
+  }
+}
